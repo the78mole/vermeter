@@ -504,6 +504,40 @@ Rundungen bei jedem Schritt dürfen weder Kosten verlieren noch Kosten hinzufüg
 <<<
 HERKUNFT: Von Claude abgeleitet
 
+[REQUIREMENT]
+MID: 17f43936f8e443848ca45318b4d06ffa
+UID: UR-052
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Stromkosten der Wohngemeinschaft zu gleichen Teilen
+STATEMENT: >>>
+Der Vermieter muss festlegen können, dass die Stromkosten einer Wohngemeinschaft zu gleichen Teilen auf alle Mieter der Wohngemeinschaft umgelegt werden.
+<<<
+RATIONALE: >>>
+Die Zimmer haben keine eigenen Stromzähler. Die Mieter nutzen Küche, Bad und Geräte gemeinsam.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Die Stromkosten entstehen nach [LINK: UR-016] je Monat. Offen ist, ob ein leeres Zimmer in einem Monat als Teil zählt, den nach [LINK: UR-027] der Vermieter trägt, oder ob nur die Mieter dieses Monats teilen.
+<<<
+
+[REQUIREMENT]
+MID: cebd1ea6046640418ec2a0c8f5554ed3
+UID: UR-053
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Heizkosten nach festgelegtem Schlüssel
+STATEMENT: >>>
+Der Vermieter muss für die Heizkosten einen festen Schlüssel hinterlegen können, der jedem Empfänger einen Anteil zuweist, und die Heizkosten nach diesem Schlüssel aufteilen lassen.
+<<<
+RATIONALE: >>>
+Die Heizkosten werden nicht je Zimmer gemessen. Der Vermieter legt die Anteile einmal fest.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Offen ist, auf welcher Stufe der Schlüssel gilt (Gebäudeteile, Wohnungen oder Zimmer) und woraus sich die Anteile ergeben, zum Beispiel aus der Fläche.
+<<<
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -568,6 +602,20 @@ RATIONALE: >>>
 Die Arbeitsfläche bleibt übersichtlich, weil die Einzelheiten nur für den ausgewählten Baustein erscheinen.
 <<<
 HERKUNFT: Wunsch des Nutzers, Vorbild EMoleCAD
+
+[REQUIREMENT]
+MID: e9764ab5325b4154a75bedb3b1c6b8e5
+UID: UR-054
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Verteilerschlüssel im Graphen einstellen
+STATEMENT: >>>
+Der Vermieter muss im grafischen Editor für jede Kostenart einstellen können, nach welchem Verteilerschlüssel ein Verteiler die Kosten aufteilt. Dazu gehören mindestens die gleichen Teile nach [LINK: UR-052] und der feste Schlüssel nach [LINK: UR-053] mit seinen Anteilen.
+<<<
+RATIONALE: >>>
+Der Graph ist der Ort, an dem der Vermieter die Kostenverteilung festlegt. Die Schlüssel für Strom und Heizung dürfen keinen zweiten Ort brauchen.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
 
 [REQUIREMENT]
 MID: 6da93e286fa74c63a20d3efc63f8034f
