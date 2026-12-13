@@ -188,3 +188,7 @@ Neue Abhaengigkeit hinzufuegen:
 cd backend
 uv add <package>
 ```
+
+## Anforderungen
+
+Die Anforderungen stehen als StrictDoc-Dokumente in [`req/sdoc`](req/sdoc). [`req/README.md`](req/README.md) beschreibt Aufbau, Export und das Aendern im Browser.

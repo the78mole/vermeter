@@ -1,0 +1,55 @@
+name: Anforderungen
+
+# Exportiert die StrictDoc-Dokumente aus req/sdoc als HTML. Der Export bricht
+# bei unbekannten UIDs in Relationen und Links ab und prüft so die Dokumente.
+#
+# GitHub Pages belegt die VitePress-Dokumentation (docs.yml). Der Export hängt
+# deshalb als Artefakt am Lauf.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "req/**"
+      - "strictdoc_config.py"
+      - "backend/app/**.py"
+      - ".github/workflows/requirements.yml"
+  pull_request:
+    paths:
+      - "req/**"
+      - "strictdoc_config.py"
+      - "backend/app/**.py"
+      - ".github/workflows/requirements.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  requirements:
+    name: Anforderungen (StrictDoc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.15"
+      - name: StrictDoc installieren
+        run: pip install -r req/requirements.txt
+      - name: HTML exportieren
+        run: strictdoc export . --output-dir output
+      - name: Single-File-HTML exportieren
+        # Mermaid, MathJax und PlantUML lädt die Datei vom CDN.
+        run: >
+          strictdoc export . --output-dir output
+          --formats html-single --html-single-libraries cdn
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: anforderungen-html
+          path: output/html
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: anforderungen-single
+          path: output/html-single/vermeter.html
+          if-no-files-found: error
