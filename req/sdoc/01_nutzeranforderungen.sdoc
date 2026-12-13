@@ -327,9 +327,6 @@ Eine Schnittstelle kann ausfallen oder Lücken liefern. Maßgeblich ist am Ende 
 <<<
 HERKUNFT: Von Claude abgeleitet
 
-[Claude] Offen ist, woher der Durchschnittspreis kommt: von Hand aus der Monatsrechnung des Versorgers, errechnet aus Rechnungsbetrag und bezogener Menge, oder automatisch aus einem dynamischen Tarif.
-<<<
-
 [REQUIREMENT]
 MID: f830f16d5e574534b8a86e6e65d05e7d
 UID: UR-016
