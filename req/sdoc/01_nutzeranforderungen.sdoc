@@ -282,7 +282,7 @@ TITLE: Preise und Kosten
 [REQUIREMENT]
 MID: 76d362b00982477491aa28d1f985b12e
 UID: UR-015
-STATUS: Vorschlag
+STATUS: Abgestimmt
 AUSBAUSTUFE: Basis
 TITLE: Strompreis je Monat
 STATEMENT: >>>
@@ -293,6 +293,40 @@ Der Strompreis des Vermieters ändert sich von Monat zu Monat. Die Mieter sollen
 <<<
 HERKUNFT: Projektziel des Nutzers
 COMMENT: >>>
+[Claude] Der Nutzer hat am 13.12.2026 die Quellen des Preises genannt, siehe [LINK: UR-055].
+<<<
+
+[REQUIREMENT]
+MID: 43bc3368bcd2408bbc657fbd26afbb27
+UID: UR-055
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Quelle des Strompreises wählen
+STATEMENT: >>>
+Der Vermieter muss wählen können, woher der Strompreis eines Monats kommt: aus der monatlichen Rechnung des Versorgers, die er selbst einträgt, aus der Tibber-API oder aus einer Entität in Home Assistant.
+<<<
+RATIONALE: >>>
+Der Vermieter bezieht Strom zu einem dynamischen Tarif. Den Preis kennt je nach Anschluss die Rechnung, der Anbieter Tibber oder die eigene Hausautomation.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Offen ist, wie aus den Werten der Tibber-API oder der Entität der Durchschnitt des Monats entsteht: als einfacher Mittelwert der Preise oder gewichtet mit dem Verbrauch der jeweiligen Stunde.
+<<<
+
+[REQUIREMENT]
+MID: 66ebbb031a68466089cabd1469585b95
+UID: UR-056
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Übernommenen Strompreis prüfen
+STATEMENT: >>>
+Der Vermieter muss für jeden Monat sehen, aus welcher Quelle der Strompreis stammt, und einen automatisch übernommenen Preis vor der Abrechnung von Hand berichtigen können.
+<<<
+RATIONALE: >>>
+Eine Schnittstelle kann ausfallen oder Lücken liefern. Maßgeblich ist am Ende die Rechnung des Versorgers.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
 [Claude] Offen ist, woher der Durchschnittspreis kommt: von Hand aus der Monatsrechnung des Versorgers, errechnet aus Rechnungsbetrag und bezogener Menge, oder automatisch aus einem dynamischen Tarif.
 <<<
 
