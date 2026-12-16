@@ -37,16 +37,17 @@ Der Export liegt danach in `output/html/index.html`.
 
 ## Veröffentlichung
 
-Der Workflow `Anforderungen` exportiert die Dokumente bei jedem Pull Request
-und bei jedem Push auf `main`, der die Anforderungen betrifft. Der Export
-hängt als Artefakt am Lauf:
-
-- `anforderungen-html`: der HTML-Export.
-- `anforderungen-single`: die Datei `vermeter.html`. Sie enthält den gesamten
-  Export in einer Datei. Mermaid, MathJax und PlantUML lädt sie vom CDN.
-
-GitHub Pages zeigt die VitePress-Dokumentation aus `docs/`. Der Export der
-Anforderungen liegt dort noch nicht.
+- **GitHub Pages:** Jeder Push auf `main`, der die Anforderungen oder die
+  Dokumentation betrifft, veröffentlicht den HTML-Export unter
+  <https://the78mole.github.io/vermeter/anforderungen/>. Der Workflow
+  `Deploy Docs to GitHub Pages` (`docs.yml`) baut dafür die
+  VitePress-Dokumentation aus `docs/` und legt den Export in den Unterordner
+  `anforderungen/`. Die Dokumentation verlinkt ihn in der Navigation.
+- **Artefakt:** Der Workflow `Anforderungen` exportiert die Dokumente bei
+  jedem Pull Request und bei jedem Push auf `main`, der die Anforderungen
+  betrifft. Am Lauf hängen `anforderungen-html` (der HTML-Export) und
+  `anforderungen-single` (die Datei `vermeter.html` mit dem gesamten Export.
+  Mermaid, MathJax und PlantUML lädt sie vom CDN).
 
 Die einzelne Datei entsteht lokal so:
 

@@ -20,6 +20,14 @@ export default withMermaid(
         { text: "Roles", link: "/roles/" },
         { text: "Domain", link: "/domain/" },
         { text: "Setup", link: "/setup" },
+        // StrictDoc-Export, kein Teil von VitePress: volle Adresse, damit
+        // der Router von VitePress den Link nicht abfängt.
+        {
+          text: "Anforderungen",
+          link: "https://the78mole.github.io/vermeter/anforderungen/",
+          target: "_self",
+          noIcon: true,
+        },
       ],
 
       sidebar: {

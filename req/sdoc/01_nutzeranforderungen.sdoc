@@ -310,7 +310,24 @@ Der Vermieter bezieht Strom zu einem dynamischen Tarif. Den Preis kennt je nach 
 <<<
 HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
 COMMENT: >>>
-[Claude] Offen ist, wie aus den Werten der Tibber-API oder der Entität der Durchschnitt des Monats entsteht: als einfacher Mittelwert der Preise oder gewichtet mit dem Verbrauch der jeweiligen Stunde.
+[Claude] Der Nutzer hat am 16.12.2026 entschieden, dass neben dem Monatsdurchschnitt auch die Abrechnung je Stunde wählbar ist, siehe [LINK: UR-057]. Annahme für den Monatsdurchschnitt aus Tibber-API oder Entität: der einfache Mittelwert der Stundenpreise des Monats.
+<<<
+
+[REQUIREMENT]
+MID: 9cdef2b30236490caa19d5fb4b91c37c
+UID: UR-057
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Monatsdurchschnitt oder stundenweise abrechnen
+STATEMENT: >>>
+Der Vermieter muss einstellen können, ob die Abrechnung die Stromkosten mit dem Durchschnittspreis des Monats nach [LINK: UR-016] berechnet oder stundenweise aus dem Verbrauch und dem Preis jeder Stunde.
+<<<
+RATIONALE: >>>
+Bei einem dynamischen Tarif hängt der Preis von der Stunde ab. Die stundenweise Abrechnung gibt die tatsächlichen Kosten wieder, der Monatsdurchschnitt ist einfacher nachzuvollziehen und braucht keine Stundenwerte.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 16.12.2026
+COMMENT: >>>
+[Claude] Die stundenweise Abrechnung braucht den Verbrauch je Stunde. Offen ist, woher er kommt (zum Beispiel aus der Tibber-API oder aus Home Assistant) und auf welcher Ebene die Einstellung gilt: je Vermieter, je Gebäude oder je Abrechnungszeitraum. Die Abrechnung nach [LINK: UR-041] muss die gewählte Art nennen.
 <<<
 
 [REQUIREMENT]
