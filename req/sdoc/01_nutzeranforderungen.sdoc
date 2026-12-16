@@ -1,0 +1,921 @@
+[DOCUMENT]
+MID: 08c6a614b2514925a560576fbe246c1a
+TITLE: vermeter: Nutzeranforderungen
+UID: VM-NUTZER
+VERSION: @GIT_VERSION (Git-Branch: @GIT_BRANCH)
+DATE: @GIT_COMMIT_DATETIME
+PREFIX: UR-
+OPTIONS:
+  ENABLE_MID: True
+  VIEW_STYLE: Table
+  NODE_IN_TOC: True
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @vermeter
+
+[[SECTION]]
+MID: bf12af893a514014b238b7e9434731b4
+TITLE: Einleitung
+
+[TEXT]
+MID: 72ea730c8b3d4fa493ad99d3fabe85a5
+STATEMENT: >>>
+vermeter ist eine Web-Anwendung für Vermieter. Sie verwaltet Gebäude, Wohnungen, Zähler und Mietverträge und erstellt daraus die Nebenkostenabrechnung für jeden Mieter.
+
+Dieses Dokument beschreibt, was die Nutzer mit vermeter erreichen wollen. Die Systemanforderungen folgen später in eigenen Dokumenten je Themengebiet. Jede Systemanforderung verweist dann auf die Nutzeranforderung, aus der sie folgt.
+
+Die Nutzer sind:
+
+- **Vermieter:** verwaltet seinen Bestand, legt die Kostenverteilung fest und erstellt die Abrechnungen.
+- **Hausverwalter:** arbeitet im Auftrag des Vermieters an den Objekten, die der Vermieter ihm zugewiesen hat.
+- **Mieter:** sieht seine Verträge, Zählerstände und Abrechnungen.
+- **Administrator:** betreibt die Plattform und verwaltet die Vermieter.
+
+Die Dokumente verwenden diese Begriffe:
+
+- **Gebäudeteil:** ein Teil eines Gebäudes, der bei der Abrechnung getrennt betrachtet wird, zum Beispiel Altbau und Neubau.
+- **Zimmer:** ein einzeln vermieteter Raum einer Wohnung, zum Beispiel in einer Wohngemeinschaft.
+- **Mieteinheit:** das, was ein Mietvertrag vermietet: eine ganze Wohnung oder ein Zimmer.
+- **Abrechnungszeitraum:** der Zeitraum, für den eine Nebenkostenabrechnung gilt, in der Regel ein Kalenderjahr.
+- **Kostenart:** eine Art von Nebenkosten, zum Beispiel Strom, Wasser, Heizung oder Müllabfuhr.
+- **Verteilerschlüssel:** die Regel, nach der Kosten auf mehrere Empfänger verteilt werden, zum Beispiel nach Verbrauch oder nach Fläche.
+- **Kostenverteilung:** die Gesamtheit der Regeln, die festlegen, wie die Kosten aller Kostenarten vom Gebäude über Gebäudeteile und Wohnungen bis zu den Mieteinheiten fließen.
+
+Das Feld STATUS zeigt den Stand einer Anforderung:
+
+- ``Vorschlag``: noch nicht bestätigt, zum Beispiel von Claude ergänzt oder abgeleitet.
+- ``Abgestimmt``: mit dem Nutzer geklärt.
+- ``Umgesetzt``: Der Code erfüllt die ganze Aussage.
+- ``Verifiziert``: durch einen automatischen Test im Repository nachgewiesen.
+
+Das Feld AUSBAUSTUFE zeigt, wann eine Anforderung an die Reihe kommt:
+
+- ``Basis``: gehört zum ersten Umfang.
+- ``Später``: kommt bewusst nach dem ersten Umfang.
+
+Das Feld HERKUNFT nennt die Quelle einer Anforderung. ``Bestand in vermeter`` heißt, dass die Anwendung das Thema schon ganz oder teilweise abdeckt. Ob der Code die ganze Aussage erfüllt, ist noch nicht geprüft. Deshalb beginnen auch diese Anforderungen mit dem Status ``Vorschlag``.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: e30f45c431074ce9bb151ab9ed6aa2e1
+TITLE: Objekte und Mietverhältnisse
+
+[REQUIREMENT]
+MID: a219080f42b54df3bdf7f8b4c0ae2f5d
+UID: UR-001
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Gebäude und Wohnungen verwalten
+STATEMENT: >>>
+Der Vermieter muss seine Gebäude und deren Wohnungen mit Adresse, Wohnfläche und Zimmerzahl anlegen, ändern und löschen können.
+<<<
+RATIONALE: >>>
+Gebäude und Wohnungen sind die Grundlage für Zähler, Verträge und die Verteilung der Kosten.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 72ba546cd6134fcbaee9a5c190895cca
+UID: UR-002
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Gebäudeteile unterscheiden
+STATEMENT: >>>
+Der Vermieter muss ein Gebäude in Gebäudeteile gliedern können, zum Beispiel Altbau und Neubau, und jede Wohnung genau einem Gebäudeteil zuordnen können.
+<<<
+RATIONALE: >>>
+Altbau und Neubau unterscheiden sich in Dämmung, Heizung und Zählern. Die Kosten sollen deshalb zuerst auf die Gebäudeteile und erst danach weiter verteilt werden.
+<<<
+HERKUNFT: Projektziel des Nutzers
+
+[REQUIREMENT]
+MID: abcb008bbac54d579e8f573d3e0b5db2
+UID: UR-003
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Zimmer verwalten
+STATEMENT: >>>
+Der Vermieter muss die Zimmer einer Wohnung mit Bezeichnung und Fläche anlegen, ändern und löschen können.
+<<<
+RATIONALE: >>>
+In einer Wohngemeinschaft ist das Zimmer die Mieteinheit. Ohne die Zimmer lassen sich die Kosten nicht auf die einzelnen Mieter verteilen.
+<<<
+HERKUNFT: Projektziel des Nutzers
+
+[REQUIREMENT]
+MID: a9709a6f35034f18aee164aa38e56d73
+UID: UR-004
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Gemeinschaftsflächen kennzeichnen
+STATEMENT: >>>
+Der Vermieter muss Flächen einer Wohnung oder eines Gebäudes als Gemeinschaftsfläche kennzeichnen können, zum Beispiel Küche, Bad, Flur oder Treppenhaus.
+<<<
+RATIONALE: >>>
+Die Kosten dieser Flächen tragen alle Mieter gemeinsam, die sie nutzen.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: bf08c854b5a34931b9e3218f96cb4d6a
+UID: UR-005
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Mietvertrag je Mieteinheit
+STATEMENT: >>>
+Der Vermieter muss für jede Wohnung und für jedes Zimmer einen eigenen Mietvertrag mit Mieter, Beginn, Ende, Miete und monatlicher Nebenkostenvorauszahlung führen können.
+<<<
+RATIONALE: >>>
+Die Zimmer einer Wohngemeinschaft sind mit Einzelverträgen vermietet. Jeder Mieter erhält seine eigene Abrechnung.
+<<<
+HERKUNFT: Projektziel des Nutzers
+COMMENT: >>>
+[Claude] vermeter führt heute Verträge je Wohnung, mehrere Verträge je Wohnung sind möglich. Der Bezug auf ein Zimmer fehlt.
+<<<
+
+[REQUIREMENT]
+MID: b1f97a5f0d1447538b1a720ff2dec5bb
+UID: UR-006
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Mieterwechsel im Abrechnungszeitraum
+STATEMENT: >>>
+Der Vermieter muss abrechnen können, wenn ein Mietvertrag im Abrechnungszeitraum beginnt oder endet. Der Mieter trägt dann nur die Kosten aus der Laufzeit seines Vertrags.
+<<<
+RATIONALE: >>>
+In einer Wohngemeinschaft wechseln die Mieter häufig mitten im Jahr.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 245c2318a4a5402e9c983c4837dbb2af
+UID: UR-007
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Personenzahl je Mieteinheit
+STATEMENT: >>>
+Der Vermieter muss für jede Mieteinheit festhalten können, wie viele Personen dort in welchem Zeitraum wohnen.
+<<<
+RATIONALE: >>>
+Manche Kostenarten werden nach Personen verteilt, zum Beispiel Müllabfuhr oder Wasser ohne eigenen Zähler.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 4b05d2b88274485ea1766a1bdeed03cc
+TITLE: Zähler und Verbrauch
+
+[REQUIREMENT]
+MID: ff0cb02205fc4105804737f77434373d
+UID: UR-008
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Zähler zuordnen
+STATEMENT: >>>
+Der Vermieter muss Zähler für Strom, Wasser, Wärme und Gas anlegen und jeden Zähler einem Gebäude, einem Gebäudeteil, einer Wohnung oder einem Zimmer zuordnen können.
+<<<
+RATIONALE: >>>
+Die Zuordnung legt fest, wessen Verbrauch ein Zähler misst und auf wen dieser Verbrauch verteilt wird.
+<<<
+HERKUNFT: Bestand in vermeter
+COMMENT: >>>
+[Claude] vermeter ordnet Zähler heute nur Wohnungen zu.
+<<<
+
+[REQUIREMENT]
+MID: 1fb50ee92ee44930a878b22dcceca793
+UID: UR-009
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Zählerstände erfassen
+STATEMENT: >>>
+Der Vermieter und der Hausverwalter müssen Zählerstände mit Ablesedatum erfassen können. Der Mieter muss die Stände der Zähler seiner Mieteinheit erfassen können.
+<<<
+RATIONALE: >>>
+Zählerstände sind die Grundlage jeder verbrauchsabhängigen Abrechnung. Der Mieter kann seine Zähler selbst ablesen und spart dem Vermieter den Weg.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 1bec14ef94b04545a6c59daf0c11f5c9
+UID: UR-010
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Monatsverbrauch aus Ablesungen
+STATEMENT: >>>
+Der Vermieter muss für jeden Zähler den Verbrauch je Kalendermonat erhalten, auch wenn die Ablesungen nicht am Monatsersten erfolgt sind.
+<<<
+RATIONALE: >>>
+Der Strompreis gilt je Monat. Dafür braucht die Abrechnung den Verbrauch je Monat. Niemand liest pünktlich zum Monatswechsel ab.
+<<<
+HERKUNFT: Projektziel des Nutzers
+COMMENT: >>>
+[Claude] vermeter berechnet heute monatliche Zwischenwerte durch Interpolation zwischen zwei Ablesungen.
+<<<
+
+[REQUIREMENT]
+MID: 3abf7c23f03945acb82464947c2f4654
+UID: UR-011
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Geschätzte Werte erkennen
+STATEMENT: >>>
+Der Vermieter und der Mieter müssen erkennen können, welche Monatsverbräuche gemessen und welche aus benachbarten Ablesungen geschätzt sind.
+<<<
+RATIONALE: >>>
+Eine Abrechnung muss nachvollziehbar sein. Geschätzte Werte sind eine häufige Ursache für Rückfragen.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 76072f9993c54978b5a71549a769355f
+UID: UR-012
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Berechnete Zähler
+STATEMENT: >>>
+Der Vermieter muss einen Zähler anlegen können, dessen Verbrauch sich aus anderen Zählern errechnet, zum Beispiel als Differenz zwischen Hauptzähler und Unterzählern.
+<<<
+RATIONALE: >>>
+Nicht jeder Verbrauch hat einen eigenen Zähler. Der Allgemeinstrom ergibt sich oft als Rest aus Hauptzähler minus Wohnungszähler.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 2d4d1282662141b190a6a967ec29938c
+UID: UR-013
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Zählerwechsel
+STATEMENT: >>>
+Der Vermieter muss den Austausch eines Zählers erfassen können, ohne dass der Verbrauch des Abrechnungszeitraums verloren geht oder doppelt zählt.
+<<<
+RATIONALE: >>>
+Zähler werden nach Ablauf der Eichfrist oder bei einem Defekt getauscht. Der neue Zähler beginnt bei einem anderen Stand.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: c42d4e4ac53b4da18fbe2e2f017eb6fc
+UID: UR-014
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Fehlende Zählerstände erkennen
+STATEMENT: >>>
+Der Vermieter muss vor dem Erstellen einer Abrechnung sehen, für welche Zähler Ablesungen fehlen, um den Abrechnungszeitraum abzudecken.
+<<<
+RATIONALE: >>>
+Fehlt eine Ablesung zum Ende des Zeitraums, ist der Verbrauch nicht bestimmt und die Abrechnung falsch.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 993230b90d664a75bf9cc5a6b6b29f69
+TITLE: Preise und Kosten
+
+[REQUIREMENT]
+MID: 76d362b00982477491aa28d1f985b12e
+UID: UR-015
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Strompreis je Monat
+STATEMENT: >>>
+Der Vermieter muss für jeden Kalendermonat den durchschnittlichen Strompreis in Cent je Kilowattstunde hinterlegen können.
+<<<
+RATIONALE: >>>
+Der Strompreis des Vermieters ändert sich von Monat zu Monat. Die Mieter sollen den Preis zahlen, der im Monat ihres Verbrauchs galt.
+<<<
+HERKUNFT: Projektziel des Nutzers
+COMMENT: >>>
+[Claude] Der Nutzer hat am 13.12.2026 die Quellen des Preises genannt, siehe [LINK: UR-055].
+<<<
+
+[REQUIREMENT]
+MID: 43bc3368bcd2408bbc657fbd26afbb27
+UID: UR-055
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Quelle des Strompreises wählen
+STATEMENT: >>>
+Der Vermieter muss wählen können, woher der Strompreis eines Monats kommt: aus der monatlichen Rechnung des Versorgers, die er selbst einträgt, aus der Tibber-API oder aus einer Entität in Home Assistant.
+<<<
+RATIONALE: >>>
+Der Vermieter bezieht Strom zu einem dynamischen Tarif. Den Preis kennt je nach Anschluss die Rechnung, der Anbieter Tibber oder die eigene Hausautomation.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Offen ist, wie aus den Werten der Tibber-API oder der Entität der Durchschnitt des Monats entsteht: als einfacher Mittelwert der Preise oder gewichtet mit dem Verbrauch der jeweiligen Stunde.
+<<<
+
+[REQUIREMENT]
+MID: 66ebbb031a68466089cabd1469585b95
+UID: UR-056
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Übernommenen Strompreis prüfen
+STATEMENT: >>>
+Der Vermieter muss für jeden Monat sehen, aus welcher Quelle der Strompreis stammt, und einen automatisch übernommenen Preis vor der Abrechnung von Hand berichtigen können.
+<<<
+RATIONALE: >>>
+Eine Schnittstelle kann ausfallen oder Lücken liefern. Maßgeblich ist am Ende die Rechnung des Versorgers.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: f830f16d5e574534b8a86e6e65d05e7d
+UID: UR-016
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Stromkosten monatsweise berechnen
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass die Abrechnung die Stromkosten je Kalendermonat aus dem Monatsverbrauch und dem Strompreis dieses Monats berechnet und die Monate danach summiert.
+<<<
+RATIONALE: >>>
+Ein Jahresdurchschnitt benachteiligt Mieter, die in günstigen Monaten viel verbrauchen oder nur einen Teil des Jahres im Haus wohnen.
+<<<
+HERKUNFT: Projektziel des Nutzers
+
+[REQUIREMENT]
+MID: cbeeb00e0eba4003aa1ca3d848782f0d
+UID: UR-017
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Fehlenden Monatspreis erkennen
+STATEMENT: >>>
+Der Vermieter muss vor dem Erstellen einer Abrechnung sehen, für welche Monate des Abrechnungszeitraums ein Strompreis fehlt.
+<<<
+RATIONALE: >>>
+Ohne Preis lässt sich ein Monat nicht abrechnen. Ein stillschweigend angenommener Preis von null verfälscht die Abrechnung.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: f74e959c13124a529f6c5a4de8eb8adb
+UID: UR-018
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Feste Stromkosten
+STATEMENT: >>>
+Der Vermieter muss verbrauchsunabhängige Stromkosten wie den Grundpreis getrennt vom Preis je Kilowattstunde erfassen und verteilen können.
+<<<
+RATIONALE: >>>
+Der Grundpreis fällt auch ohne Verbrauch an und wird meist nach einem anderen Schlüssel verteilt als der Verbrauch.
+<<<
+HERKUNFT: Von Claude abgeleitet
+COMMENT: >>>
+[Claude] Offen ist, ob der hinterlegte Durchschnittspreis den Grundpreis schon enthält.
+<<<
+
+[REQUIREMENT]
+MID: 43e0e929394a4ad29049960f6baf7b0e
+UID: UR-019
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kosten weiterer Kostenarten erfassen
+STATEMENT: >>>
+Der Vermieter muss für jeden Abrechnungszeitraum die Kosten weiterer Kostenarten mit Bezeichnung, Betrag und Zeitraum erfassen können, zum Beispiel Wasser, Heizung, Müllabfuhr, Versicherung und Grundsteuer.
+<<<
+RATIONALE: >>>
+Die Nebenkostenabrechnung umfasst mehr als Strom. Die Beträge stammen aus den Rechnungen der Versorger und Dienstleister.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: f0b244fe65df4a60a48200aa3c189014
+UID: UR-020
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kostenarten selbst festlegen
+STATEMENT: >>>
+Der Vermieter muss eigene Kostenarten anlegen können.
+<<<
+RATIONALE: >>>
+Welche Kosten umlagefähig sind, regelt der jeweilige Mietvertrag. Eine feste Liste passt nicht zu jedem Objekt.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: c97550c7408b43d898839435492dbc9a
+UID: UR-021
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Belege ablegen
+STATEMENT: >>>
+Der Vermieter muss zu jedem erfassten Kostenbetrag den Beleg als Datei ablegen können.
+<<<
+RATIONALE: >>>
+Mieter dürfen die Belege einsehen. Liegt der Beleg beim Betrag, findet der Vermieter ihn bei einer Rückfrage sofort.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 8f71305d84a04abf9b98a1974319526c
+TITLE: Kostenverteilung
+
+[REQUIREMENT]
+MID: 7f60f25ce5af49748655c6a372befcac
+UID: UR-022
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kosten auf Gebäudeteile verteilen
+STATEMENT: >>>
+Der Vermieter muss festlegen können, wie die Kosten einer Kostenart auf die Gebäudeteile verteilt werden, zum Beispiel auf Altbau und Neubau.
+<<<
+RATIONALE: >>>
+Altbau und Neubau verursachen unterschiedliche Kosten. Diese Stufe trennt sie, bevor die Kosten auf die Mieter gehen.
+<<<
+HERKUNFT: Projektziel des Nutzers
+
+[REQUIREMENT]
+MID: bd07701e48dd4dcd86dc6c58b598cedf
+UID: UR-023
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kosten auf Zimmer verteilen
+STATEMENT: >>>
+Der Vermieter muss festlegen können, wie die Kosten eines Gebäudeteils oder einer Wohnung auf die Zimmer und damit auf die einzelnen Mieter verteilt werden.
+<<<
+RATIONALE: >>>
+Jeder Mieter einer Wohngemeinschaft hat einen eigenen Vertrag und erhält eine eigene Abrechnung.
+<<<
+HERKUNFT: Projektziel des Nutzers
+
+[REQUIREMENT]
+MID: aa0ea5c18a704b27b2ebff9afd21e76b
+UID: UR-024
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Verteilerschlüssel wählen
+STATEMENT: >>>
+Der Vermieter muss für jede Kostenart und jede Stufe der Verteilung einen Verteilerschlüssel wählen können: gemessener Verbrauch, Fläche, Personenzahl, gleiche Teile oder feste Anteile.
+<<<
+RATIONALE: >>>
+Für jede Kostenart ist ein anderer Schlüssel angemessen oder im Mietvertrag vereinbart.
+<<<
+HERKUNFT: Von Claude abgeleitet
+COMMENT: >>>
+[Claude] vermeter kennt heute die Schlüssel Fläche und Verbrauch. Der Schlüssel Personenzahl setzt [LINK: UR-007] voraus.
+<<<
+
+[REQUIREMENT]
+MID: 74a2f200ae1c459f89b06332a392dd1f
+UID: UR-025
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Kosten in Grund- und Verbrauchsanteil teilen
+STATEMENT: >>>
+Der Vermieter muss die Kosten einer Kostenart in einen Anteil nach Fläche und einen Anteil nach Verbrauch teilen können und das Verhältnis festlegen.
+<<<
+RATIONALE: >>>
+Die Heizkostenverordnung verlangt für Heizung und Warmwasser eine solche Teilung, in der Regel mit 50 bis 70 Prozent nach Verbrauch.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 9959f20d5c124c0391cc591113d33c83
+UID: UR-026
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kosten der Gemeinschaftsflächen verteilen
+STATEMENT: >>>
+Der Vermieter muss festlegen können, wie der Verbrauch und die Kosten von Gemeinschaftsflächen auf die Mieter verteilt werden, die diese Flächen nutzen.
+<<<
+RATIONALE: >>>
+Küche, Bad und Flur einer Wohngemeinschaft haben keinen Zähler je Mieter. Der Allgemeinstrom des Hauses betrifft alle Wohnungen.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: e26c7fbd0cc04ff6b2b25c31685f22ce
+UID: UR-027
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Leerstand
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass der Kostenanteil einer nicht vermieteten Mieteinheit bei ihm bleibt und nicht auf die übrigen Mieter umgelegt wird.
+<<<
+RATIONALE: >>>
+Das Risiko des Leerstands trägt der Vermieter.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 4e6b1a9112d44206b80401dbdf6d9b4a
+UID: UR-028
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Zeitanteilige Verteilung
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass verbrauchsunabhängige Kosten einer Mieteinheit bei einem Mieterwechsel nach Tagen auf die Mieter und den Leerstand verteilt werden.
+<<<
+RATIONALE: >>>
+Nur so trägt jeder Mieter die Kosten aus seiner Vertragslaufzeit, siehe [LINK: UR-006].
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 955fb022433b47038ff4f717f466ff72
+UID: UR-029
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Vollständige Verteilung
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass die Summe aller verteilten Anteile einer Kostenart auf den Cent genau den erfassten Kosten entspricht.
+<<<
+RATIONALE: >>>
+Rundungen bei jedem Schritt dürfen weder Kosten verlieren noch Kosten hinzufügen.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 17f43936f8e443848ca45318b4d06ffa
+UID: UR-052
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Stromkosten der Wohngemeinschaft zu gleichen Teilen
+STATEMENT: >>>
+Der Vermieter muss festlegen können, dass die Stromkosten einer Wohngemeinschaft zu gleichen Teilen auf alle Mieter der Wohngemeinschaft umgelegt werden.
+<<<
+RATIONALE: >>>
+Die Zimmer haben keine eigenen Stromzähler. Die Mieter nutzen Küche, Bad und Geräte gemeinsam.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Die Stromkosten entstehen nach [LINK: UR-016] je Monat. Offen ist, ob ein leeres Zimmer in einem Monat als Teil zählt, den nach [LINK: UR-027] der Vermieter trägt, oder ob nur die Mieter dieses Monats teilen.
+<<<
+
+[REQUIREMENT]
+MID: cebd1ea6046640418ec2a0c8f5554ed3
+UID: UR-053
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Heizkosten nach festgelegtem Schlüssel
+STATEMENT: >>>
+Der Vermieter muss für die Heizkosten einen festen Schlüssel hinterlegen können, der jedem Empfänger einen Anteil zuweist, und die Heizkosten nach diesem Schlüssel aufteilen lassen.
+<<<
+RATIONALE: >>>
+Die Heizkosten werden nicht je Zimmer gemessen. Der Vermieter legt die Anteile einmal fest.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+COMMENT: >>>
+[Claude] Offen ist, auf welcher Stufe der Schlüssel gilt (Gebäudeteile, Wohnungen oder Zimmer) und woraus sich die Anteile ergeben, zum Beispiel aus der Fläche.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 212ab9c2f04546f6aaeb688ffee3acf7
+TITLE: Kostenverteilung grafisch festlegen
+
+[REQUIREMENT]
+MID: f86628b40541424f9185ab70bd38430f
+UID: UR-030
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kostenverteilung als Graph
+STATEMENT: >>>
+Der Vermieter muss die Kostenverteilung eines Gebäudes in einem grafischen Editor festlegen können. Der Editor zeigt Kostenquellen, Zähler, Verteiler und Empfänger als Bausteine und den Fluss der Kosten als Verbindungen.
+<<<
+RATIONALE: >>>
+Eine Verteilung über mehrere Stufen ist als Bild leichter zu verstehen und zu prüfen als in Formularen oder Tabellen.
+<<<
+HERKUNFT: Wunsch des Nutzers, Vorbild EMoleCAD
+COMMENT: >>>
+[Claude] vermeter hat bereits eine Seite, die einen Rechengraphen mit React Flow anzeigt und berechnet.
+<<<
+
+[REQUIREMENT]
+MID: 4e4de14b68814b86adb82fb0d000dad1
+UID: UR-031
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Bausteinbibliothek
+STATEMENT: >>>
+Der Vermieter muss Bausteine aus einer Bibliothek auf die Arbeitsfläche ziehen und miteinander verbinden können.
+<<<
+RATIONALE: >>>
+Die Bibliothek zeigt, welche Bausteine es gibt. Der Vermieter muss keine Namen oder Schreibweisen kennen.
+<<<
+HERKUNFT: Wunsch des Nutzers, Vorbild EMoleCAD
+
+[REQUIREMENT]
+MID: 6a93e12e57d649a0a1f0fef832cd9e5e
+UID: UR-032
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Bausteine aus dem Bestand
+STATEMENT: >>>
+Der Vermieter muss die Gebäudeteile, Wohnungen, Zimmer, Zähler und Kostenarten seines Bestands als Bausteine in der Bibliothek vorfinden.
+<<<
+RATIONALE: >>>
+Der Vermieter soll nichts doppelt eingeben. Der Graph verweist auf die Objekte, die er schon angelegt hat.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 0914f811708546c9ac8c032c9f8fe7d5
+UID: UR-033
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Eigenschaften eines Bausteins
+STATEMENT: >>>
+Der Vermieter muss die Eigenschaften des ausgewählten Bausteins in einem Eigenschaften-Panel sehen und ändern können, zum Beispiel den Verteilerschlüssel eines Verteilers.
+<<<
+RATIONALE: >>>
+Die Arbeitsfläche bleibt übersichtlich, weil die Einzelheiten nur für den ausgewählten Baustein erscheinen.
+<<<
+HERKUNFT: Wunsch des Nutzers, Vorbild EMoleCAD
+
+[REQUIREMENT]
+MID: e9764ab5325b4154a75bedb3b1c6b8e5
+UID: UR-054
+STATUS: Abgestimmt
+AUSBAUSTUFE: Basis
+TITLE: Verteilerschlüssel im Graphen einstellen
+STATEMENT: >>>
+Der Vermieter muss im grafischen Editor für jede Kostenart einstellen können, nach welchem Verteilerschlüssel ein Verteiler die Kosten aufteilt. Dazu gehören mindestens die gleichen Teile nach [LINK: UR-052] und der feste Schlüssel nach [LINK: UR-053] mit seinen Anteilen.
+<<<
+RATIONALE: >>>
+Der Graph ist der Ort, an dem der Vermieter die Kostenverteilung festlegt. Die Schlüssel für Strom und Heizung dürfen keinen zweiten Ort brauchen.
+<<<
+HERKUNFT: Vorgabe des Nutzers vom 13.12.2026
+
+[REQUIREMENT]
+MID: 6da93e286fa74c63a20d3efc63f8034f
+UID: UR-034
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kostenverteilung als Text
+STATEMENT: >>>
+Der Vermieter muss die Kostenverteilung auch als Text im Format YAML sehen und ändern können. Änderungen im Text erscheinen im Graphen und Änderungen im Graphen erscheinen im Text.
+<<<
+RATIONALE: >>>
+Der Text lässt sich vergleichen, kopieren und versionieren. Große Änderungen gehen im Text oft schneller als mit der Maus.
+<<<
+HERKUNFT: Wunsch des Nutzers, Vorbild EMoleCAD
+
+[REQUIREMENT]
+MID: f4d9477ce0804c9e9282efeb8349b213
+UID: UR-035
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Fehler in der Kostenverteilung erkennen
+STATEMENT: >>>
+Der Vermieter muss beim Bearbeiten sehen, wo die Kostenverteilung unvollständig oder widersprüchlich ist, zum Beispiel bei einer Kostenart ohne Empfänger, bei einem Kreis oder bei Anteilen, die zusammen nicht 100 Prozent ergeben.
+<<<
+RATIONALE: >>>
+Fehler in der Verteilung fallen sonst erst in der fertigen Abrechnung auf oder gar nicht.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 986946055a564b69875a93bd5ba11ab6
+UID: UR-036
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Ergebnis vorab ansehen
+STATEMENT: >>>
+Der Vermieter muss für einen Abrechnungszeitraum im Editor sehen können, welche Beträge über jede Verbindung fließen und welcher Betrag bei jeder Mieteinheit ankommt, ohne eine Abrechnung zu erstellen.
+<<<
+RATIONALE: >>>
+So prüft der Vermieter die Wirkung einer Änderung sofort an echten Zahlen.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 8da9fb40398b4f38bf9873152cfb207d
+UID: UR-037
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kostenverteilung wiederverwenden
+STATEMENT: >>>
+Der Vermieter muss die Kostenverteilung eines Abrechnungszeitraums für den nächsten Zeitraum übernehmen und dort ändern können. Die Kostenverteilung abgeschlossener Zeiträume bleibt unverändert.
+<<<
+RATIONALE: >>>
+Die Verteilung ändert sich selten. Eine alte Abrechnung muss aber mit der Verteilung nachvollziehbar bleiben, die damals galt.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 927c6a1155ce4c3a8585a43b435e82ca
+UID: UR-038
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Bearbeitung rückgängig machen
+STATEMENT: >>>
+Der Vermieter muss Änderungen im Editor schrittweise rückgängig machen und wiederherstellen können.
+<<<
+RATIONALE: >>>
+Ein versehentlich gelöschter Baustein darf nicht die Arbeit einer Stunde kosten.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: dd713ca746534afa9514253dd48e6fdf
+TITLE: Abrechnung
+
+[REQUIREMENT]
+MID: f9f0bc095f194f1da0b137f2e51fa261
+UID: UR-039
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Abrechnung je Mieter erstellen
+STATEMENT: >>>
+Der Vermieter muss für einen Abrechnungszeitraum die Nebenkostenabrechnungen aller Mieter eines Gebäudes in einem Schritt erstellen können.
+<<<
+RATIONALE: >>>
+Die Abrechnungen eines Gebäudes hängen zusammen, weil sie dieselben Kosten verteilen. Einzeln erstellt, passen sie leicht nicht mehr zueinander.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 591b51d6cece41f3937c67f430140b19
+UID: UR-040
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Vorauszahlungen verrechnen
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass jede Abrechnung die im Vertrag vereinbarten Vorauszahlungen des Zeitraums vom Kostenanteil des Mieters abzieht und eine Nachzahlung oder ein Guthaben ausweist.
+<<<
+RATIONALE: >>>
+Der Mieter zahlt monatlich voraus. Die Abrechnung gleicht die Vorauszahlungen mit den tatsächlichen Kosten ab.
+<<<
+HERKUNFT: Bestand in vermeter
+COMMENT: >>>
+[Claude] Offen ist, ob die vereinbarten oder die tatsächlich gezahlten Vorauszahlungen gelten sollen. vermeter erfasst heute keine Zahlungseingänge.
+<<<
+
+[REQUIREMENT]
+MID: 587c02d46a7542ee99b2a9ec92e2d1d8
+UID: UR-041
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Rechenweg nachvollziehen
+STATEMENT: >>>
+Der Mieter muss in seiner Abrechnung für jede Kostenart die Gesamtkosten, den Verteilerschlüssel, seinen Anteil und den Rechenweg dorthin sehen. Für Strom gehören dazu der Verbrauch und der Preis jedes Monats.
+<<<
+RATIONALE: >>>
+Eine Abrechnung muss für den Mieter nachvollziehbar sein, sonst ist sie angreifbar. Der Monatspreis ist ungewöhnlich und braucht deshalb die Aufstellung je Monat.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: fbaa5cf3b80d447ebebfb2585093a1d2
+UID: UR-042
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Abrechnung als PDF
+STATEMENT: >>>
+Der Vermieter muss jede Abrechnung als PDF mit seinen Absenderangaben erzeugen können.
+<<<
+RATIONALE: >>>
+Die Abrechnung geht dem Mieter als Dokument zu und wird abgelegt.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 70fcef1bdd3744f1b257e72dd4e71ba5
+UID: UR-043
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Abrechnung prüfen und freigeben
+STATEMENT: >>>
+Der Vermieter muss eine erstellte Abrechnung prüfen und ausdrücklich freigeben können. Der Mieter sieht die Abrechnung erst nach der Freigabe.
+<<<
+RATIONALE: >>>
+Der Vermieter will Fehler finden, bevor der Mieter die Abrechnung erhält.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 0e59f774a1a44ec888aa67fdf4ce9af2
+UID: UR-044
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Freigegebene Abrechnung bleibt unverändert
+STATEMENT: >>>
+Der Vermieter und der Mieter müssen sich darauf verlassen können, dass eine freigegebene Abrechnung sich nicht mehr ändert, auch wenn später Zählerstände, Preise oder die Kostenverteilung geändert werden. Eine Korrektur entsteht als neue Abrechnung, die auf die alte verweist.
+<<<
+RATIONALE: >>>
+Die freigegebene Abrechnung ist ein Dokument mit rechtlicher Wirkung. Beide Seiten müssen sich auf denselben Stand beziehen können.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[REQUIREMENT]
+MID: 3354e1471c164fe89a6775effa651ca0
+UID: UR-045
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Eigene Abrechnungen einsehen
+STATEMENT: >>>
+Der Mieter muss seine freigegebenen Abrechnungen ansehen und als PDF herunterladen können.
+<<<
+RATIONALE: >>>
+Der Mieter findet seine Abrechnungen ohne Rückfrage beim Vermieter.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 5aff4f730d2f41889cacd67eaaddcdb8
+UID: UR-046
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Zahlungsstand führen
+STATEMENT: >>>
+Der Vermieter muss für jede Abrechnung festhalten können, ob sie versendet, bezahlt oder vom Mieter beanstandet ist.
+<<<
+RATIONALE: >>>
+Der Vermieter behält den Überblick über offene Nachzahlungen und Einwände.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: d4a6c0ef95874615bf28c903198d8631
+UID: UR-047
+STATUS: Vorschlag
+AUSBAUSTUFE: Später
+TITLE: Zwischenstand im laufenden Zeitraum
+STATEMENT: >>>
+Der Mieter muss im laufenden Abrechnungszeitraum je Monat sehen können, welche Kosten bisher auf ihn entfallen und wie sie zu seinen Vorauszahlungen stehen.
+<<<
+RATIONALE: >>>
+Der Mieter erkennt eine drohende Nachzahlung früh und kann seinen Verbrauch oder seine Vorauszahlung anpassen.
+<<<
+HERKUNFT: TODO_NOTES.md
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 07ad45fdecf841d1add447b77414e052
+TITLE: Zugriff
+
+[REQUIREMENT]
+MID: c69d1d53fe1e4a1c9c4383922d049856
+UID: UR-048
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Anmeldung mit Rolle
+STATEMENT: >>>
+Jeder Nutzer muss sich mit einem eigenen Konto anmelden und sieht danach die Funktionen seiner Rolle.
+<<<
+RATIONALE: >>>
+Vermieter, Hausverwalter, Mieter und Administrator haben verschiedene Aufgaben und Rechte.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: 572c0b0fe6fb47828923262e3524e3e8
+UID: UR-049
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Mieter sieht nur eigene Daten
+STATEMENT: >>>
+Der Mieter muss sich darauf verlassen können, dass andere Mieter seine Verträge, Zählerstände und Abrechnungen nicht sehen.
+<<<
+RATIONALE: >>>
+Verbrauch und Kosten sind persönliche Daten. Das gilt auch zwischen den Mietern einer Wohngemeinschaft.
+<<<
+HERKUNFT: Bestand in vermeter
+COMMENT: >>>
+[Claude] Die Abrechnung nennt nach [LINK: UR-041] Gesamtkosten und Schlüssel. Daraus lassen sich in einer kleinen Wohngemeinschaft Werte der Mitbewohner ableiten. Offen ist, wie weit das hingenommen wird.
+<<<
+
+[REQUIREMENT]
+MID: 5c83d5aa31ed423f868a53c481ceae2b
+UID: UR-050
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Hausverwalter arbeitet an zugewiesenen Objekten
+STATEMENT: >>>
+Der Vermieter muss einem Hausverwalter einzelne Gebäude oder Wohnungen zuweisen können. Der Hausverwalter sieht und bearbeitet nur diese.
+<<<
+RATIONALE: >>>
+Der Vermieter gibt Aufgaben wie das Ablesen ab, ohne seinen ganzen Bestand offenzulegen.
+<<<
+HERKUNFT: Bestand in vermeter
+
+[REQUIREMENT]
+MID: b2a4bb81dc314557836c072fc935c96c
+UID: UR-051
+STATUS: Vorschlag
+AUSBAUSTUFE: Basis
+TITLE: Kostenverteilung ändert nur der Vermieter
+STATEMENT: >>>
+Der Vermieter muss sich darauf verlassen können, dass nur er selbst die Kostenverteilung und die Preise seiner Gebäude ändert.
+<<<
+RATIONALE: >>>
+Kostenverteilung und Preise bestimmen den Betrag jeder Abrechnung.
+<<<
+HERKUNFT: Von Claude abgeleitet
+
+[[/SECTION]]

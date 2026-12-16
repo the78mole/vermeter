@@ -3,3 +3,7 @@
 docs/node_modules/
 docs/.vitepress/
 !docs/.vitepress/config.js
+
+# StrictDoc-Export und Cache
+/output/
+__pycache__/

@@ -188,3 +188,7 @@ Add a dependency:
 cd backend
 uv add <package>
 ```
+
+## Requirements
+
+The requirements are kept as StrictDoc documents (in German) in [`req/sdoc`](req/sdoc). See [`req/README.md`](req/README.md) for structure, export and in-browser editing.
