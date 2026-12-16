@@ -4,8 +4,7 @@ name: StrictDoc
 # SDoc-Dateien an und öffnet dafür einen Pull Request.
 #
 # Ablauf für Reviewer:
-#   1. Im HTML-Export (Artefakt "anforderungen-html" des Workflows
-#      "Anforderungen") Anforderungen bearbeiten.
+#   1. Im Export auf GitHub Pages Anforderungen bearbeiten.
 #   2. "Export changes as JSON" wählen (strictdoc-changes-*.json).
 #   3. Die Datei im Webeditor von GitHub in den Ordner changes/ hochladen und
 #      dabei einen neuen Branch changes/<name> anlegen.
