@@ -18,9 +18,6 @@ def create_config() -> ProjectConfig:
             # Verknüpft Anforderungen mit dem Quellcode. Der Code verweist mit
             # @relation(UID, scope=...) auf die Anforderungen.
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
-            # Liest Python mit Tree-sitter, damit Relationen auf Funktionen
-            # zeigen können statt nur auf Dateien.
-            "SOURCE_FILE_LANGUAGE_PARSERS",
             # ALL_FEATURES schaltet STATIC_EDITING nicht ein.
             "STATIC_EDITING",
         ],
