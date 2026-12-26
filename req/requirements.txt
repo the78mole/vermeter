@@ -2,4 +2,4 @@
 # Der Branch vereint STATIC_EDITING (mit apply-changes), den Single-File-Export
 # (html-single) und CHOICE_STATISTICS_SCREEN. Der Commit ist festgelegt, damit
 # jeder Lauf dieselbe Version nutzt.
-strictdoc @ git+https://github.com/the78mole/strictdoc@b323fae1e7a5178c2ca5ace32b4c12e4793999da
+strictdoc @ git+https://github.com/the78mole/strictdoc@c060fa2d9c3f98c5c5c42048a02279fb13db2d48
